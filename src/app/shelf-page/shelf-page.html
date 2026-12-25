@@ -25,6 +25,17 @@
             Reading stats
           </button>
           <app-shelf-stats #stats [books]="books()" />
+          <button class="shelf-page-action" type="button" (click)="share.open()">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 10V2M5 4.5L8 1.5l3 3M3 8v6h10V8" />
+            </svg>
+            Share shelf
+          </button>
+          <app-share-dialog
+            #share
+            [groups]="groups()"
+            [newShelfPerGroup]="newShelfPerYear() && sort() === 'year'"
+          />
           @if (library(); as library) {
             <button class="shelf-page-action" type="button" (click)="update.open()">
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

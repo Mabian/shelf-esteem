@@ -4,7 +4,8 @@ A virtual bookshelf for your Goodreads books. Export your library from Goodreads
 onto Shelf Esteem, and it puts every book you have read on a drawn bookcase, newest first, with a
 divider for each year. Each spine takes its color from the book's cover.
 Hover a book to tip it out of the shelf, click it to see its cover large. The bookcase comes in
-Walnut, Oak, Lavender and White.
+Walnut, Oak, Lavender and White. "Share shelf" draws the whole bookcase as one picture to send to friends,
+with the address of the app on it.
 
 Pages:
 
