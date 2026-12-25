@@ -55,7 +55,7 @@
     view-transition-name: book;
   }
 
-  // for books that have no cover on Goodreads
+  // for books that have no known cover
   .book-view-cover-generated {
     display: flex;
     flex-direction: column;
@@ -91,17 +91,8 @@
     box-shadow: 0 12px 30px -12px rgb(0 0 0 / 35%);
 
     @media (width >= 64rem) {
-      grid-template-rows: auto auto auto minmax(0, 1fr);
       width: 100%;
-      max-height: calc(var(--book-view-cover-height) * 0.8);
       padding: 1.5rem 1.75rem;
-
-      .book-view-description {
-        overflow-y: auto;
-        padding-inline-end: 0.5rem;
-        scrollbar-width: thin;
-        scrollbar-color: var(--color-border) transparent;
-      }
     }
 
     h2 {
@@ -128,26 +119,6 @@
     .book-view-stars {
       color: #9a6b00;
       letter-spacing: 2px;
-    }
-
-    .book-view-description {
-      display: grid;
-      gap: 0.6rem;
-      margin-block-start: 0.75rem;
-      padding-block-start: 0.875rem;
-      border-block-start: 1px solid var(--color-border);
-      font-size: 0.92rem;
-      line-height: 1.55;
-
-      &:focus-visible {
-        outline: 3px solid var(--color-accent);
-        outline-offset: 3px;
-        border-radius: 0.25rem;
-      }
-
-      p {
-        color: var(--color-ink);
-      }
     }
   }
 }

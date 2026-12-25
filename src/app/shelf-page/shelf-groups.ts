@@ -1,5 +1,5 @@
 import { Rgb } from '../cover-color.service';
-import { Book } from '../goodreads.service';
+import { Book } from '../book';
 import { surname } from '../shelf-book/spine';
 
 export interface ShelfGroup {

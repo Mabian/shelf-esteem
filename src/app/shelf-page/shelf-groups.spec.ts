@@ -1,4 +1,4 @@
-import { Book } from '../goodreads.service';
+import { Book } from '../book';
 import { groupByAuthor, groupByColor, groupByYear } from './shelf-groups';
 
 function book(id: string, read: string, author = ''): Book {
@@ -11,7 +11,6 @@ function book(id: string, read: string, author = ''): Book {
     read: new Date(read),
     averageRating: 0,
     shelves: [],
-    description: [],
   };
 }
 

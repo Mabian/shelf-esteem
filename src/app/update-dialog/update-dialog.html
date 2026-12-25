@@ -1,0 +1,30 @@
+<dialog
+  #dialog
+  class="update-dialog"
+  aria-labelledby="update-dialog-title"
+  (click)="close()"
+  (close)="isOpen.set(false)"
+>
+  <div class="update-dialog-panel" (click)="$event.stopPropagation()">
+    <header class="update-dialog-header">
+      <div>
+        <h2 id="update-dialog-title">Read something new?</h2>
+        <p>Last updated {{ importedAt() | date: 'd MMMM y' }}</p>
+      </div>
+      <button class="update-dialog-close" type="button" aria-label="Close" (click)="close()">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+    </header>
+
+    @if (isOpen()) {
+      <app-import-steps (imported)="close()" />
+    }
+
+    <p>The new file replaces the books on this shelf. Your bookcase and room stay as they are.</p>
+    <button class="update-dialog-remove" type="button" (click)="remove()">
+      Remove my books from this browser
+    </button>
+  </div>
+</dialog>

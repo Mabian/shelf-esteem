@@ -1,0 +1,80 @@
+@if (error(); as error) {
+  <div class="import-steps-error" role="alert">
+    <strong>{{ error.title }}</strong>
+    <span>{{ error.text }}</span>
+  </div>
+}
+
+@if (dragging()) {
+  <div class="import-steps-drop-now">
+    <strong>Let go to stack them up</strong>
+    <span>Anywhere on this page works</span>
+  </div>
+} @else {
+  <ol class="import-steps-list">
+    <li class="import-steps-step" [class.import-steps-done]="goodreadsOpened()">
+      <h2>{{ goodreadsOpened() ? 'Goodreads is open' : 'Get your books from Goodreads' }}</h2>
+      @if (goodreadsOpened()) {
+        <p>
+          Click <b>Export Library</b> at the top. After a while a link called
+          <b>Your export from…</b> appears below it. Click that to download the file.
+        </p>
+        <a
+          class="import-steps-reopen"
+          target="goodreads-export"
+          [href]="exportUrl"
+          (click)="openGoodreads($event)"
+        >
+          Had to sign in first? Reopen the export page
+        </a>
+      } @else {
+        <a
+          class="import-steps-button"
+          target="goodreads-export"
+          [href]="exportUrl"
+          (click)="openGoodreads($event)"
+        >
+          Open Goodreads export
+        </a>
+        <p>Sign in if asked, then click <b>Export Library</b> at the top.</p>
+      }
+
+      <details class="import-steps-app-help">
+        <summary>Goodreads app opened, and no download?</summary>
+        <p>The app cannot save the file, so let the link open in your browser instead.</p>
+        @if (chromeUrl) {
+          <p><a [href]="chromeUrl">Open the export page in Chrome</a></p>
+        }
+        <p>
+          <b>Android:</b> go to Settings &gt; Apps &gt; Goodreads &gt; Open by default and choose
+          “In your browser”. On some phones, turn off “Open supported links” instead. Then tap the
+          link above again.
+        </p>
+        <p><b>iPhone:</b> hold the link above and open it in a new tab.</p>
+      </details>
+    </li>
+
+    <li class="import-steps-step">
+      <h2>Bring the file here</h2>
+      <label class="import-steps-drop">
+        <input
+          class="sr-only"
+          type="file"
+          accept=".csv,text/csv,text/comma-separated-values,application/csv,application/vnd.ms-excel"
+          #fileInput
+          (change)="onFileChosen(fileInput)"
+        />
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 15V4m-4 4l4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+        </svg>
+        <strong class="import-steps-choose">Choose the CSV file</strong>
+        <span class="import-steps-drop-hint">or drop it anywhere on this page</span>
+        <span class="import-steps-downloads-hint">It is usually in Downloads</span>
+      </label>
+    </li>
+  </ol>
+}
+
+<p class="import-steps-privacy">
+  Your file stays in this browser. Only ISBNs are sent to Open Library, to find the covers.
+</p>
