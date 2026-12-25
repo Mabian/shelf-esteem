@@ -41,16 +41,18 @@
 
       <details class="import-steps-app-help">
         <summary>Goodreads app opened, and no download?</summary>
-        <p>The app cannot save the file, so let the link open in your browser instead.</p>
+        <p>
+          Open the export page in your browser instead: hold the link above and choose
+          “Open in new tab”.
+        </p>
         @if (chromeUrl) {
           <p><a [href]="chromeUrl">Open the export page in Chrome</a></p>
         }
         <p>
-          <b>Android:</b> go to Settings &gt; Apps &gt; Goodreads &gt; Open by default and choose
-          “In your browser”. On some phones, turn off “Open supported links” instead. Then tap the
-          link above again.
+          <b>Android still opens the app?</b> Go to Settings &gt; Apps &gt; Goodreads &gt; Open by
+          default and choose “In your browser”. On some phones, turn off “Open supported links”
+          instead. Then tap the link above again.
         </p>
-        <p><b>iPhone:</b> hold the link above and open it in a new tab.</p>
       </details>
     </li>
 
