@@ -1,0 +1,115 @@
+:host {
+  display: contents;
+}
+
+.share-dialog {
+  width: min(29rem, calc(100vw - 2rem));
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--color-card);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background: rgb(38 33 74 / 55%);
+  }
+
+  .share-dialog-panel {
+    display: grid;
+    gap: 1.25rem;
+    max-height: calc(100dvh - 4rem);
+    padding: 1.75rem 1.875rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .share-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: 0.9rem;
+  }
+
+  .share-dialog-preview {
+    display: grid;
+    place-items: center;
+    height: min(27rem, 55dvh);
+    background: var(--color-shelf);
+    border-radius: 1rem;
+
+    img {
+      max-width: 100%;
+      max-height: min(27rem, 55dvh);
+      border-radius: 0.5rem;
+    }
+  }
+
+  .share-dialog-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-focus-soft);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .share-dialog-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .share-dialog-action {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-radius: 1rem;
+    background: var(--color-accent);
+    color: #fff;
+    font: 500 1.05rem var(--font-display);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--color-accent-deep);
+
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
+
+  .share-dialog-action-quiet {
+    background: var(--color-focus-soft);
+    color: var(--color-ink);
+    box-shadow: 0 4px 0 var(--color-focus);
+
+    &:hover {
+      background: var(--color-plank);
+    }
+  }
+
+  :is(button, a):focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}

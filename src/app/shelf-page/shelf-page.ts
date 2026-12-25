@@ -16,6 +16,7 @@ import { Footer } from '../footer/footer';
 import { CoverColorService, Rgb } from '../cover-color.service';
 import { LibraryService } from '../library.service';
 import { RoomScene } from '../room-scene/room-scene';
+import { ShareDialog } from '../share-dialog/share-dialog';
 import { ShelfBook } from '../shelf-book/shelf-book';
 import { ShelfStats } from '../shelf-stats/shelf-stats';
 import { readStorage, writeStorage } from '../storage';
@@ -26,7 +27,7 @@ const STYLE_KEY = 'shelf-esteem-style';
 
 @Component({
   selector: 'app-shelf-page',
-  imports: [RouterOutlet, ShelfBook, ShelfStats, Footer, RoomScene, UpdateDialog],
+  imports: [RouterOutlet, ShelfBook, ShelfStats, Footer, RoomScene, ShareDialog, UpdateDialog],
   templateUrl: './shelf-page.html',
   styleUrl: './shelf-page.scss',
 })
