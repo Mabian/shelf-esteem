@@ -35,8 +35,7 @@ export const IMPRINT = {
 
 const GITHUB_PRIVACY =
   'https://docs.github.com/site-policy/privacy-policies/github-privacy-statement';
-const CLOUDFLARE_PRIVACY = 'https://www.cloudflare.com/privacypolicy/';
-const GOODREADS_PRIVACY = 'https://www.goodreads.com/about/privacy';
+const INTERNET_ARCHIVE_PRIVACY = 'https://archive.org/about/terms';
 
 export const PRIVACY: Readonly<
   Record<Language, { readonly title: string; readonly sections: readonly LegalSection[] }>
@@ -59,30 +58,29 @@ export const PRIVACY: Readonly<
         ],
       },
       {
-        heading: 'Abruf des Goodreads-Regals',
+        heading: 'Import der Goodreads-Bibliothek',
         paragraphs: [
-          'Wenn Sie eine Goodreads-Nutzer-ID eingeben, lädt die Seite das öffentliche „Read“-Regal dieses Profils von Goodreads. Weil Goodreads keine direkten Abrufe aus dem Browser zulässt, läuft die Anfrage über einen Cloudflare Worker, einen Dienst der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA.',
-          'Dabei verarbeitet Cloudflare die IP-Adresse Ihres Geräts und die eingegebene Nutzer-ID, um die Anfrage an Goodreads weiterzuleiten. An Goodreads wird nur die Nutzer-ID weitergegeben, nicht Ihre IP-Adresse. Der Worker selbst speichert und protokolliert nichts. Rechtsgrundlage ist das berechtigte Interesse an der Bereitstellung der von Ihnen angefragten Funktion nach Art. 6 Abs. 1 lit. f DSGVO.',
-          `Einzelheiten finden sich in der Datenschutzerklärung von Cloudflare unter ${CLOUDFLARE_PRIVACY}.`,
+          'Die CSV-Datei, die Sie aus Goodreads exportieren und hier auswählen, wird ausschließlich in Ihrem Browser gelesen und nicht hochgeladen. Übernommen werden nur Bücher aus dem „Read“-Regal, und zwar Titel, Autor, ISBN, Seitenzahl, Erscheinungsjahr, Bewertungen, Lesedatum und Regalnamen. Rezensionen und private Notizen aus der Datei werden nicht übernommen.',
+          'Damit das Regal beim nächsten Besuch noch da ist, speichert die Seite diese Angaben und die gewählte Gestaltung im lokalen Speicher (localStorage) Ihres Browsers. Das ist für die von Ihnen gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Die Bücher bleiben dort, bis Sie sie über „Update books“ und „Remove my books from this browser“ entfernen, die Gestaltung, bis Sie die Websitedaten im Browser löschen.',
         ],
       },
       {
         heading: 'Buchcover',
         paragraphs: [
-          'Die Buchcover lädt Ihr Browser direkt von den Servern von Goodreads (Goodreads LLC, ein Unternehmen von Amazon). Dabei wird die IP-Adresse Ihres Geräts an Goodreads übertragen. Rechtsgrundlage ist das berechtigte Interesse an einer vollständigen Darstellung des Regals nach Art. 6 Abs. 1 lit. f DSGVO.',
-          `Einzelheiten finden sich in der Datenschutzerklärung von Goodreads unter ${GOODREADS_PRIVACY}.`,
+          'Um die Buchcover zu finden, sendet Ihr Browser die ISBNs der importierten Bücher an Open Library, einen Dienst des Internet Archive, 300 Funston Avenue, San Francisco, CA 94118, USA, und lädt die Cover von dessen Servern. Dabei wird auch die IP-Adresse Ihres Geräts übertragen. Titel, Bewertungen und Lesedaten werden nicht gesendet. Rechtsgrundlage ist das berechtigte Interesse an einer vollständigen Darstellung des Regals nach Art. 6 Abs. 1 lit. f DSGVO.',
+          `Einzelheiten finden sich in den Nutzungs- und Datenschutzbestimmungen des Internet Archive unter ${INTERNET_ARCHIVE_PRIVACY}.`,
         ],
       },
       {
         heading: 'Keine Cookies, keine Analyse',
         paragraphs: [
-          'Diese Anwendung setzt keine Cookies, legt nichts im Speicher des Browsers ab und bindet keine Analyse-, Tracking- oder Werbedienste ein. Die eingegebene Nutzer-ID und das geladene Regal werden nur so lange im Browser gehalten, wie die Seite geöffnet ist.',
+          'Diese Anwendung setzt keine Cookies und bindet keine Analyse-, Tracking- oder Werbedienste ein. Im Browser gespeichert werden nur die oben genannten Angaben.',
         ],
       },
       {
         heading: 'Keine weiteren Inhalte von Dritten',
         paragraphs: [
-          'Die Schriftarten werden von derselben Adresse ausgeliefert wie die Seite selbst. Außer den oben genannten Abrufen über Cloudflare und Goodreads werden keine Inhalte von fremden Servern nachgeladen.',
+          'Die Schriftarten werden von derselben Adresse ausgeliefert wie die Seite selbst. Außer den oben genannten Abrufen bei Open Library werden keine Inhalte von fremden Servern nachgeladen.',
           'Die Fußzeile und diese Erklärung enthalten Verweise auf fremde Seiten. Eine Verbindung dorthin entsteht erst, wenn ein solcher Verweis angeklickt wird.',
         ],
       },
@@ -113,30 +111,29 @@ export const PRIVACY: Readonly<
         ],
       },
       {
-        heading: 'Loading the Goodreads shelf',
+        heading: 'Importing the Goodreads library',
         paragraphs: [
-          'When you enter a Goodreads user ID, the site loads the public "read" shelf of that profile from Goodreads. Goodreads does not allow such requests directly from the browser, so the request goes through a Cloudflare Worker, a service of Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA.',
-          'Cloudflare processes the IP address of your device and the user ID you entered in order to forward the request to Goodreads. Only the user ID is passed on to Goodreads, not your IP address. The worker itself stores and logs nothing. The legal basis is the legitimate interest in providing the function you asked for, Art. 6(1)(f) GDPR.',
-          `The details are set out in Cloudflare's privacy policy at ${CLOUDFLARE_PRIVACY}.`,
+          'The CSV file you export from Goodreads and choose here is read in your browser only and is not uploaded. Only books on the "read" shelf are taken over, with their title, author, ISBN, page count, year of publication, ratings, reading date and shelf names. Reviews and private notes in the file are left out.',
+          'So that the shelf is still there on your next visit, the site keeps these details and the style you picked in the local storage (localStorage) of your browser. This is strictly necessary for the function you asked for (§ 25(2) no. 2 TDDDG of German law). The books stay there until you remove them through "Update books" and "Remove my books from this browser", the style until you clear the site data in your browser.',
         ],
       },
       {
         heading: 'Book covers',
         paragraphs: [
-          'Your browser loads the book covers directly from the servers of Goodreads (Goodreads LLC, an Amazon company). This transmits the IP address of your device to Goodreads. The legal basis is the legitimate interest in showing the shelf in full, Art. 6(1)(f) GDPR.',
-          `The details are set out in Goodreads' privacy notice at ${GOODREADS_PRIVACY}.`,
+          'To find the book covers, your browser sends the ISBNs of the imported books to Open Library, a service of the Internet Archive, 300 Funston Avenue, San Francisco, CA 94118, USA, and loads the covers from its servers. This also transmits the IP address of your device. Titles, ratings and reading dates are not sent. The legal basis is the legitimate interest in showing the shelf in full, Art. 6(1)(f) GDPR.',
+          `The details are set out in the Internet Archive's terms of use and privacy policy at ${INTERNET_ARCHIVE_PRIVACY}.`,
         ],
       },
       {
         heading: 'No cookies, no analytics',
         paragraphs: [
-          'This application sets no cookies, stores nothing in the browser and embeds no analytics, tracking or advertising services. The user ID you enter and the shelf that is loaded are kept in the browser only for as long as the page is open.',
+          'This application sets no cookies and embeds no analytics, tracking or advertising services. Only the details named above are stored in the browser.',
         ],
       },
       {
         heading: 'No other third-party content',
         paragraphs: [
-          'The fonts are served from the same address as the site itself. Apart from the requests through Cloudflare and to Goodreads described above, nothing is loaded from outside servers.',
+          'The fonts are served from the same address as the site itself. Apart from the requests to Open Library described above, nothing is loaded from outside servers.',
           'The footer and this policy link to external sites. A connection is made only once such a link is followed.',
         ],
       },

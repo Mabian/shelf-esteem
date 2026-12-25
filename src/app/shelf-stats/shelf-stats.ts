@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { CoverColorService, Rgb, toCss } from '../cover-color.service';
-import { Book } from '../goodreads.service';
+import { Book } from '../book';
 import { shelfStats } from './stats';
 
 @Component({

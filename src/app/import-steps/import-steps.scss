@@ -1,0 +1,214 @@
+:host {
+  display: grid;
+  gap: 1.375rem;
+}
+
+p,
+h2 {
+  margin: 0;
+}
+
+p {
+  color: var(--color-ink-muted);
+  font-size: 0.94rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-accent);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.import-steps-error {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  background: #fdecef;
+  border-radius: 0.875rem;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+
+  strong {
+    color: #9c1f3d;
+    font-size: 1rem;
+  }
+}
+
+.import-steps-list {
+  display: grid;
+  gap: 1.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.import-steps-step {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+  padding-left: 2.75rem;
+  counter-increment: step;
+
+  &::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    background: var(--color-sticker);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  &.import-steps-done::before {
+    content: '✓' / 'Done';
+    background: #6ed3b3;
+  }
+
+  h2 {
+    font-size: 1.06rem;
+    font-weight: 700;
+    line-height: 1.875rem;
+  }
+}
+
+.import-steps-button {
+  margin-bottom: 5px;
+  padding: 0.8rem 1rem;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: 1rem;
+  box-shadow: 0 5px 0 var(--color-accent-deep);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-accent-hover);
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--color-accent-deep);
+  }
+}
+
+.import-steps-reopen {
+  font-size: 0.94rem;
+}
+
+// Only phones have the Goodreads app
+.import-steps-app-help {
+  display: none;
+  padding: 0.75rem 0.875rem;
+  background: #fff3cf;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+
+  @media (pointer: coarse) {
+    display: block;
+  }
+
+  summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  p {
+    margin-top: 0.5rem;
+    color: var(--color-ink);
+    font-size: inherit;
+  }
+}
+
+.import-steps-drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  background: var(--color-shelf);
+  border: 2px dashed var(--color-focus);
+  border-radius: 1rem;
+  text-align: center;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  svg {
+    color: var(--color-accent);
+  }
+
+  .import-steps-choose {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  span {
+    color: var(--color-ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .import-steps-downloads-hint {
+    display: none;
+  }
+
+  // Files cannot be dragged in on a phone
+  @media (pointer: coarse) {
+    .import-steps-drop-hint {
+      display: none;
+    }
+
+    .import-steps-downloads-hint {
+      display: inline;
+    }
+  }
+}
+
+.import-steps-drop-now {
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+  min-height: 18rem;
+  padding: 1.5rem 1rem;
+  background: var(--color-focus-soft);
+  border: 3px dashed var(--color-accent);
+  border-radius: 1.25rem;
+  text-align: center;
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+}
+
+.import-steps-privacy {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}

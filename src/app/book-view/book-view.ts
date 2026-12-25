@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { CoverColorService, toCss } from '../cover-color.service';
-import { GoodreadsService } from '../goodreads.service';
+import { LibraryService } from '../library.service';
 
 @Component({
   selector: 'app-book-view',
@@ -24,27 +24,18 @@ import { GoodreadsService } from '../goodreads.service';
   },
 })
 export class BookView {
-  private readonly goodreadsService = inject(GoodreadsService);
+  private readonly libraryService = inject(LibraryService);
   private readonly coverColorService = inject(CoverColorService);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
 
-  readonly userId = input.required<string>();
   readonly bookId = input.required<string>();
 
   private readonly closeButton = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
 
-  // Only needed when the book is opened by URL; from the shelf page it is already loaded
-  private readonly shelf = resource({
-    params: () => this.userId(),
-    loader: ({ params }) => this.goodreadsService.fetchReadShelf(params),
-  });
-  protected readonly book = computed(() => {
-    const shelf =
-      this.goodreadsService.loadedShelf(this.userId()) ??
-      (this.shelf.hasValue() ? this.shelf.value() : undefined);
-    return shelf?.books.find((book) => book.id === this.bookId());
-  });
+  protected readonly book = computed(() =>
+    this.libraryService.library()?.books.find((book) => book.id === this.bookId()),
+  );
 
   private readonly coverColor = resource({
     params: () => this.book()?.thumbnailUrl,
@@ -67,8 +58,8 @@ export class BookView {
       this.closeButton().nativeElement.focus();
     });
     effect(() => {
-      if (this.shelf.hasValue() && !this.book()) {
-        this.router.navigate(['/shelf', this.userId()], { replaceUrl: true });
+      if (!this.book()) {
+        this.router.navigate(['/shelf'], { replaceUrl: true });
       }
     });
   }
@@ -79,7 +70,7 @@ export class BookView {
     if (this.router.lastSuccessfulNavigation()?.previousNavigation) {
       this.location.back();
     } else {
-      this.router.navigate(['/shelf', this.userId()]);
+      this.router.navigate(['/shelf']);
     }
   }
 

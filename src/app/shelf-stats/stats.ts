@@ -1,4 +1,4 @@
-import { Book } from '../goodreads.service';
+import { Book } from '../book';
 
 const DAY = 24 * 60 * 60 * 1000;
 // Paper is roughly 0.1 mm thick, and each sheet carries two pages

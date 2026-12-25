@@ -1,4 +1,4 @@
-import { Book } from '../goodreads.service';
+import { Book } from '../book';
 import { shelfStats } from './stats';
 
 function book(id: string, read: string, extra: Partial<Book> = {}): Book {
@@ -11,7 +11,6 @@ function book(id: string, read: string, extra: Partial<Book> = {}): Book {
     read: new Date(read),
     averageRating: 0,
     shelves: [],
-    description: [],
     ...extra,
   };
 }

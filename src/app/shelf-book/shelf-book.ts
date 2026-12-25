@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CoverColorService, inkFor, toCss } from '../cover-color.service';
-import { Book } from '../goodreads.service';
+import { Book } from '../book';
 import {
   spineHeight,
   spineLettering,

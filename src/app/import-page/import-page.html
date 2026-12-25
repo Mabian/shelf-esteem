@@ -1,0 +1,26 @@
+<div class="import-page" [class.import-page-dragging]="steps.dragging()">
+  <main class="import-page-main">
+    <section class="import-page-card" aria-labelledby="import-page-title">
+      <div class="import-page-shelf" aria-hidden="true">
+        @for (spine of illustrationBooks; track $index) {
+          <span
+            class="import-page-spine"
+            [style.height.px]="spine.height"
+            [style.background]="spine.color"
+          ></span>
+        }
+      </div>
+
+      <div class="import-page-body">
+        <div>
+          <h1 id="import-page-title" class="import-page-title">Shelf Esteem</h1>
+          <p class="import-page-tagline">Your Goodreads books, on a shelf worth showing off.</p>
+        </div>
+
+        <app-import-steps #steps (imported)="openShelf()" />
+      </div>
+    </section>
+  </main>
+
+  <app-footer />
+</div>

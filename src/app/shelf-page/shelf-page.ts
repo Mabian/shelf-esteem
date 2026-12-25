@@ -1,43 +1,41 @@
-import { Location } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import {
   afterNextRender,
   Component,
   computed,
   DestroyRef,
+  effect,
   inject,
   Injector,
-  input,
   resource,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { NavigationStart, Router, RouterOutlet } from '@angular/router';
 import type { BookView } from '../book-view/book-view';
 import { Footer } from '../footer/footer';
 import { CoverColorService, Rgb } from '../cover-color.service';
-import { GoodreadsService } from '../goodreads.service';
+import { LibraryService } from '../library.service';
 import { RoomScene } from '../room-scene/room-scene';
 import { ShelfBook } from '../shelf-book/shelf-book';
 import { ShelfStats } from '../shelf-stats/shelf-stats';
+import { readStorage, writeStorage } from '../storage';
+import { UpdateDialog } from '../update-dialog/update-dialog';
 import { groupByAuthor, groupByColor, groupByYear } from './shelf-groups';
+
+const STYLE_KEY = 'shelf-esteem-style';
 
 @Component({
   selector: 'app-shelf-page',
-  imports: [RouterLink, RouterOutlet, ShelfBook, ShelfStats, Footer, RoomScene],
+  imports: [RouterOutlet, ShelfBook, ShelfStats, Footer, RoomScene, UpdateDialog],
   templateUrl: './shelf-page.html',
   styleUrl: './shelf-page.scss',
 })
 export class ShelfPage {
-  private readonly goodreadsService = inject(GoodreadsService);
+  private readonly libraryService = inject(LibraryService);
   private readonly coverColorService = inject(CoverColorService);
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
-  private readonly location = inject(Location);
-  // Read once: opening a book drops the query parameters, which must not reset the style
-  private readonly styleParams = inject(ActivatedRoute).snapshot.queryParamMap;
-
-  readonly userId = input.required<string>();
+  private readonly savedStyle = loadStyle();
 
   protected readonly bookcases = [
     { value: 'walnut', label: 'Walnut', swatch: '#5a3a26' },
@@ -45,7 +43,7 @@ export class ShelfPage {
     { value: 'lavender', label: 'Lavender', swatch: '#cfc6f7' },
     { value: 'white', label: 'White', swatch: '#fbfbfd' },
   ];
-  protected readonly bookcase = signal(this.fromParams('bookcase', this.bookcases));
+  protected readonly bookcase = signal(this.fromSaved('bookcase', this.bookcases));
   protected readonly rooms = [
     {
       value: 'day',
@@ -66,34 +64,40 @@ export class ShelfPage {
       swatch: 'linear-gradient(#6fcbee 42%, #1f8fc2 42% 68%, #f1d7a0 68%)',
     },
   ];
-  protected readonly room = signal(this.fromParams('room', this.rooms));
+  protected readonly room = signal(this.fromSaved('room', this.rooms));
   protected readonly sorts = [
     { value: 'year', label: 'By year' },
     { value: 'author', label: 'By author' },
     { value: 'color', label: 'By color' },
   ];
-  protected readonly sort = signal(this.fromParams('sort', this.sorts));
-  protected readonly newShelfPerYear = signal(this.styleParams.get('years') === 'new-shelf');
-  protected readonly shareStatus = signal<string | undefined>(undefined);
+  protected readonly sort = signal(this.fromSaved('sort', this.sorts));
+  protected readonly newShelfPerYear = signal(this.savedStyle['years'] === 'new-shelf');
 
-  protected readonly booksLoaded = signal(0);
-  // The count only shows once loading takes a while, so quick loads do not flicker
-  protected readonly loadingSlowly = signal(false);
-  protected readonly shelf = resource({
-    params: () => this.userId(),
-    loader: ({ params }) => {
-      this.booksLoaded.set(0);
-      this.loadingSlowly.set(false);
-      const timer = setTimeout(() => this.loadingSlowly.set(true), 1000);
-      return this.goodreadsService
-        .fetchReadShelf(params, (books) => this.booksLoaded.set(books))
-        .finally(() => clearTimeout(timer));
-    },
+  protected readonly library = this.libraryService.library;
+  protected readonly books = computed(() => this.library()?.books ?? []);
+
+  protected readonly justImported = this.libraryService.justImported;
+  protected readonly saved = this.libraryService.saved;
+  protected readonly coverNote = computed(() => {
+    if (this.libraryService.findingCovers()) {
+      return 'Looking for their covers…';
+    }
+    if (!this.library()?.coversComplete) {
+      return 'Some covers could not be loaded. The next visit tries again.';
+    }
+    const missing = this.books().filter((book) => !book.coverUrl).length;
+    if (missing === 0) {
+      return undefined;
+    }
+    return missing === 1
+      ? 'One has no cover, so it gets a plain spine.'
+      : `${missing} have no cover, so they get a plain spine.`;
   });
+
   // The spines request the same colors, so these mostly come from the cache. Loaded with the
   // shelf, not on switching to color, so the switch is instant.
   private readonly spineColors = resource({
-    params: () => (this.shelf.hasValue() ? this.shelf.value().books : undefined),
+    params: () => this.books(),
     loader: async ({ params }) => {
       const colors = new Map<string, Rgb>();
       await Promise.all(
@@ -112,10 +116,7 @@ export class ShelfPage {
     },
   });
   protected readonly groups = computed(() => {
-    if (!this.shelf.hasValue()) {
-      return [];
-    }
-    const books = this.shelf.value().books;
+    const books = this.books();
     switch (this.sort()) {
       case 'author':
         return groupByAuthor(books);
@@ -128,22 +129,6 @@ export class ShelfPage {
     }
     return groupByYear(books);
   });
-  protected readonly errorMessage = computed(() => {
-    const error = this.shelf.error();
-    if (!error) {
-      return undefined;
-    }
-    const status = error instanceof HttpErrorResponse ? error.status : undefined;
-    if (status === 404) {
-      return 'No Goodreads user found with that ID.';
-    }
-    // Goodreads refuses the feed of profiles set to private (friends only)
-    if (status === 401) {
-      return 'This Goodreads profile is private, so its shelf cannot be shown.';
-    }
-    return 'Could not load the shelf. Please try again.';
-  });
-
   protected readonly bookOpen = signal(false);
   // Unlike bookOpen, already false when the navigation back starts, so the shelf is painted before
   // the view transition captures its old state instead of in the middle of the morph
@@ -154,6 +139,18 @@ export class ShelfPage {
   protected readonly scrolling = signal(false);
 
   constructor() {
+    effect(() =>
+      writeStorage(
+        STYLE_KEY,
+        JSON.stringify({
+          bookcase: this.bookcase(),
+          room: this.room(),
+          sort: this.sort(),
+          years: this.newShelfPerYear() ? 'new-shelf' : 'flow',
+        }),
+      ),
+    );
+
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.shelfCovered.set(false);
@@ -175,30 +172,14 @@ export class ShelfPage {
     });
   }
 
-  protected async share(): Promise<void> {
-    const tree = this.router.createUrlTree(['/shelf', this.userId()], {
-      queryParams: {
-        bookcase: this.bookcase(),
-        room: this.room(),
-        sort: this.sort(),
-        // Undefined leaves the parameter out, it only matters when sorted by year
-        years: this.sort() === 'year' ? (this.newShelfPerYear() ? 'new-shelf' : 'flow') : undefined,
-      },
-    });
-    const path = this.location.prepareExternalUrl(this.router.serializeUrl(tree));
-    try {
-      await navigator.clipboard.writeText(new URL(path, window.location.origin).href);
-      this.shareStatus.set('Link copied');
-    } catch {
-      this.shareStatus.set('Could not copy the link');
-    }
-    setTimeout(() => this.shareStatus.set(undefined), 2500);
+  protected onBooksRemoved(): void {
+    this.router.navigate(['/']);
   }
 
   // The first option is the default, for a missing or unknown value
-  private fromParams(name: string, options: { value: string }[]): string {
-    const value = this.styleParams.get(name);
-    return options.some((option) => option.value === value) ? value! : options[0].value;
+  private fromSaved(name: string, options: { value: string }[]): string {
+    const value = this.savedStyle[name];
+    return options.some((option) => option.value === value) ? value : options[0].value;
   }
 
   protected onBookOpened(view: BookView): void {
@@ -213,5 +194,13 @@ export class ShelfPage {
     afterNextRender(() => document.getElementById(`book-${id}`)?.focus({ preventScroll: true }), {
       injector: this.injector,
     });
+  }
+}
+
+function loadStyle(): Record<string, string> {
+  try {
+    return JSON.parse(readStorage(STYLE_KEY) ?? '{}') ?? {};
+  } catch {
+    return {};
   }
 }
